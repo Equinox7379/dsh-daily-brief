@@ -1,36 +1,29 @@
-# dsh-daily-brief · 回合日报 🐋
+# dsh-daily-brief
 
-> 「今天 AI 到底帮我干了多少活？」——一句话，让它交出账本。
+DeepSeek Harness 插件：统计 live 会话在最近 N 天内的活动量（回合、用户消息、助手回复、工具调用），供日报类问题使用。
 
-用了 AI 一天，回头却说不清干了什么？dsh-daily-brief 给你的 dsh 装上「日报能力」：跨会话统计你的回合数、消息数、AI 回复数和工具调用数。零配置，装上就能问。
+## 用途
 
-## 💬 实例
+跨会话汇总当日工作量。所有数据来自内存中的 live 会话事件，不读磁盘、不改写任何东西。
 
-**你说**：
+## 用法
 
-> 今日日报
+- 工具：`daily_brief`
+- 参数：`days`（默认 1）、`sessionId`（可选，只看某个会话）
 
-**AI 调用 `daily_brief`，返回**：
+示例（用户说「今日日报」后，AI 调用工具得到）：
 
 ```json
-{
-  "windowDays": 1,
+{ "windowDays": 1,
   "totals": { "turns": 23, "userMessages": 12, "assistantMessages": 23, "toolCalls": 86, "toolResults": 86 },
-  "sessions": [
-    { "sessionId": "session-a99a174c-…", "cwd": "E:\\Yes", "turns": 20, "toolCalls": 79 },
-    { "sessionId": "session-3eb58936-…", "cwd": "E:\\surdet", "turns": 3, "toolCalls": 7 }
-  ]
-}
+  "sessions": [ { "sessionId": "…", "cwd": "E:\\Yes", "turns": 20, "toolCalls": 79 } ] }
 ```
 
-AI 把它整理成自然语言：「今天你在两个项目里干了 23 个回合，共发起 86 次工具调用……」——你的 AI 一天的工作量，一目了然。
+## 可靠性
 
-## 功能
-
-- 跨 live 会话聚合统计（按工作目录分组）；
-- 五个指标：回合、你的消息、AI 回复、工具调用、工具结果；
-- `days` 参数支持回溯（「最近 3 天的日报」）；
-- `sessionId` 参数只看某个会话。
+- 只读：仅遍历 `sessions.list()` 的事件数组；
+- 服务缺失或会话异常时返回空结果，不抛错；
+- 零运行时依赖、无自定义会话事件、无 HTTP 路由。
 
 ## 安装
 
@@ -38,10 +31,6 @@ AI 把它整理成自然语言：「今天你在两个项目里干了 23 个回�
 dsh plugin --profile web add link:/path/to/dsh-daily-brief
 # 重启 dsh web
 ```
-
-## 安全
-
-只读统计内存中的会话事件；零运行时依赖；无自定义会话事件；无 HTTP 路由。卸载即净。
 
 ## License
 
