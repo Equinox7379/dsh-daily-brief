@@ -1,0 +1,19 @@
+{
+  "name": "dsh-daily-brief",
+  "version": "0.1.0",
+  "description": "Daily activity brief for DSH: per-session turns/messages/tool-call stats across live sessions. Read-only.",
+  "type": "module",
+  "main": "lib/index.js",
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": ["lib", "cordis.patch.yml", "README.md"]
+}

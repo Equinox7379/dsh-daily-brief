@@ -1,0 +1,4 @@
+# dsh-daily-brief bundle patch: mounts the daily brief tool into the profile.
+- insert:
+    - id: dsh-daily-brief
+      name: dsh-daily-brief
